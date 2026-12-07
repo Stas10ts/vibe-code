@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#113322"/><stop offset="1" stop-color="#0b0f0d"/></linearGradient></defs>
+<rect width="300" height="200" fill="url(#g)"/><circle cx="235" cy="48" r="20" fill="#3fb37f" opacity=".25"/><g fill="#0b1a12"><polygon points="150,30 170,110 130,110"/><polygon points="150,80 190,150 110,150"/><rect x="100" y="150" width="100" height="50"/></g><path d="M0 185 Q 40 170 80 185 T 160 185 T 240 185 T 320 185 V200 H0z" fill="#143324"/></svg>

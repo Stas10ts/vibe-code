@@ -1,0 +1,9 @@
+{
+  "name": "skyway-flights",
+  "version": "1.0.0",
+  "description": "SkyWay — учебный MVP сайта продажи авиабилетов (HTML/CSS/JS)",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "license": "MIT"
+}

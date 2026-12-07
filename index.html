@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyWay — авиабилеты по всему миру</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1><img src="img/logo.svg" alt="" width="28" height="28"> SkyWay</h1>
+    <nav id="authBox"></nav>
+  </header>
+
+  <section class="hero">
+    <h2>Билеты в любую точку мира</h2>
+    <p>Выберите маршрут и дату — покажем рейсы и подскажем, когда лететь дешевле.</p>
+  </section>
+
+  <div id="notice" class="notice hidden"></div>
+
+  <main>
+    <!-- Поиск: города из списка, даты из календаря -->
+    <section class="panel">
+      <h2>Найти билет</h2>
+      <form id="searchForm" novalidate>
+        <label>Откуда
+          <select id="from"></select>
+        </label>
+        <button type="button" class="ghost swap" id="swap" title="Поменять города местами">⇄</button>
+        <label>Куда
+          <select id="to"></select>
+        </label>
+        <label>Дата вылета
+          <input type="date" id="depart">
+        </label>
+        <label id="returnRow" class="hidden">Дата возвращения
+          <input type="date" id="returnDate">
+        </label>
+        <label>Пассажиры
+          <input type="number" id="pax" min="1" max="9" value="1">
+        </label>
+        <label>Класс
+          <select id="cls"></select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="roundTrip"> Туда-обратно (скидка 5%)
+        </label>
+        <button type="submit">Найти рейсы</button>
+      </form>
+      <p class="error" id="searchError"></p>
+    </section>
+
+    <!-- Список рейсов -->
+    <section id="results"></section>
+
+    <!-- Графики цен (появляются после поиска) -->
+    <section class="panel hidden" id="analytics">
+      <h2>Когда лучше лететь</h2>
+      <p class="insight" id="monthInsight"></p>
+      <div class="chart" id="monthChart"></div>
+      <h2 class="spaced">Как менялась цена за 30 дней</h2>
+      <p class="insight" id="historyInsight"></p>
+      <div class="chart" id="historyChart"></div>
+      <p class="note">Цены на графиках — за одного пассажира, эконом-класс, в долларах. Данные учебные.</p>
+    </section>
+
+    <!-- Популярные направления -->
+    <section class="panel">
+      <h2>Популярные направления</h2>
+      <div class="destinations" id="popular"></div>
+    </section>
+
+    <!-- Купленные билеты -->
+    <section class="panel hidden" id="ticketsPanel">
+      <h2>Мои билеты</h2>
+      <div id="ticketList"></div>
+    </section>
+  </main>
+
+  <!-- Окно регистрации и входа -->
+  <dialog id="authDialog">
+    <form id="authForm" novalidate>
+      <h2 id="authTitle">Регистрация</h2>
+
+      <div class="two register-only">
+        <div class="field">
+          <label for="firstName">Имя</label>
+          <input type="text" id="firstName" placeholder="Иван" autocomplete="given-name">
+          <small class="err" id="firstNameError"></small>
+        </div>
+        <div class="field">
+          <label for="lastName">Фамилия</label>
+          <input type="text" id="lastName" placeholder="Петров" autocomplete="family-name">
+          <small class="err" id="lastNameError"></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Почта</label>
+        <input type="text" id="email" placeholder="name@mail.com" autocomplete="email" inputmode="email">
+        <small class="err" id="emailError"></small>
+      </div>
+
+      <div class="field">
+        <label for="password">Пароль</label>
+        <div class="pass">
+          <input type="password" id="password" autocomplete="new-password">
+          <button type="button" class="ghost" id="togglePass">Показать</button>
+        </div>
+        <small class="err" id="passwordError"></small>
+      </div>
+
+      <div class="strength register-only">
+        <div class="meter"><div id="strengthBar"></div></div>
+        <small id="strengthText">Надёжность пароля</small>
+      </div>
+
+      <div class="field register-only">
+        <label for="confirm">Повторите пароль</label>
+        <input type="password" id="confirm" autocomplete="new-password">
+        <small class="err" id="confirmError"></small>
+      </div>
+
+      <div class="field register-only">
+        <label class="check"><input type="checkbox" id="terms"> Я согласен с правилами сервиса</label>
+        <small class="err" id="termsError"></small>
+      </div>
+
+      <p class="error" id="authError"></p>
+      <div class="row">
+        <button type="submit" id="authSubmit">Зарегистрироваться</button>
+        <button type="button" class="ghost" id="authSwitch">Уже есть аккаунт</button>
+        <button type="button" class="ghost" id="authClose">Закрыть</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Порядок важен: каждый файл использует предыдущие -->
+  <script src="js/data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/flights.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
